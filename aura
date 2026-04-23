@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — See Everything Differently</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap');
+
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white:   #ffffff;
+      --off:     #f5f5f7;
+      --light:   #e8e8ed;
+      --mid:     #86868b;
+      --dark:    #1d1d1f;
+      --accent:  #0071e3;
+      --accent2: #00c7be;
+      --radius:  20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 56px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      color: var(--dark);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-cta {
+      font-size: 0.8rem;
+      background: var(--dark);
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 980px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #3a3a3c; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: var(--off);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle background orbs */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #0071e3, transparent);
+      top: -100px; right: -100px;
+    }
+    .hero::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #00c7be, transparent);
+      bottom: -80px; left: -80px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--dark);
+      margin-bottom: 12px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      color: var(--mid);
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 16px 36px;
+      border-radius: 980px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #0077ed; transform: scale(1.02); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      padding: 16px 36px;
+      border-radius: 980px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1.5px solid var(--accent);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(0,113,227,0.06); transform: scale(1.02); }
+
+    /* ── PRODUCT VISUAL ── */
+    .product-visual {
+      margin-top: 72px;
+      animation: fadeUp 1s ease 0.4s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* The glasses made in pure CSS */
+    .glasses {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.15));
+    }
+
+    .lens {
+      width: 140px;
+      height: 90px;
+      border: 3px solid #1d1d1f;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: linear-gradient(135deg,
+        rgba(255,255,255,0.9) 0%,
+        rgba(200,230,255,0.6) 50%,
+        rgba(180,220,255,0.3) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lens::after {
+      content: '';
+      position: absolute;
+      top: 10px; left: 15px;
+      width: 40px; height: 20px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+    }
+
+    .lens-left { border-right: none; border-radius: 50% 0 0 50% / 60% 0 0 40%; }
+    .lens-right { border-left: none; border-radius: 0 50% 50% 0 / 0 60% 40% 0; }
+
+    .bridge {
+      width: 28px;
+      height: 12px;
+      border-top: 3px solid #1d1d1f;
+      border-radius: 50% 50% 0 0;
+      margin-top: -40px;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      background: var(--white);
+      border-top: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 280px;
+      padding: 48px 24px;
+      text-align: center;
+      border-right: 1px solid var(--light);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .stat:last-child { border-right: none; }
+    .stat.visible { opacity: 1; transform: translateY(0); }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--mid);
+      font-weight: 400;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 120px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--dark);
+      margin-bottom: 80px;
+      max-width: 600px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--off);
+      border-radius: var(--radius);
+      padding: 40px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .feature-card.visible { opacity: 1; transform: translateY(0); }
+    .feature-card:nth-child(2) { transition-delay: 0.1s; }
+    .feature-card:nth-child(3) { transition-delay: 0.2s; }
+    .feature-card:nth-child(4) { transition-delay: 0.3s; }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ── BIG QUOTE SECTION ── */
+    .quote-section {
+      background: var(--dark);
+      color: var(--white);
+      padding: 120px 48px;
+      text-align: center;
+    }
+
+    .quote-section blockquote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-style: italic;
+      line-height: 1.3;
+      max-width: 800px;
+      margin: 0 auto 32px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .quote-section blockquote.visible { opacity: 1; transform: translateY(0); }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: var(--mid);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 120px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .pricing .section-title { margin: 0 auto 60px; }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .pricing-card {
+      border: 1.5px solid var(--light);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: left;
+      transition: transform 0.2s, box-shadow 0.2s;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s;
+    }
+
+    .pricing-card.visible { opacity: 1; transform: translateY(0); }
+    .pricing-card:nth-child(2) { transition-delay: 0.15s; }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .pricing-card.featured {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    .pricing-tier {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .pricing-card.featured .pricing-tier { color: var(--accent2); }
+
+    .pricing-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .pricing-period {
+      font-size: 0.85rem;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    .pricing-card.featured .pricing-period { color: #86868b; }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .pricing-features li {
+      font-size: 0.875rem;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--light);
+      color: var(--mid);
+    }
+
+    .pricing-card.featured .pricing-features li {
+      border-color: #2a2a2d;
+      color: #aeaeb2;
+    }
+
+    .pricing-features li::before { content: '✓  '; color: var(--accent); }
+    .pricing-card.featured .pricing-features li::before { color: var(--accent2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--off);
+      border-top: 1px solid var(--light);
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--mid);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .features, .pricing { padding: 80px 24px; }
+      .quote-section { padding: 80px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--light); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">AURA</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+    <a href="#pricing" class="nav-cta">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Introducing AURA Glasses</p>
+    <h1>See <em>everything</em><br>differently.</h1>
+    <p class="hero-tagline">The world's first AI-powered smart glasses.<br>Designed to disappear.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Order Now — from $299</a>
+      <a href="#features" class="btn-ghost">Learn More</a>
+    </div>
+
+    <!-- Pure CSS glasses illustration -->
+    <div class="product-visual">
+      <div class="glasses">
+        <div class="lens lens-left"></div>
+        <div class="bridge"></div>
+        <div class="lens lens-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number">12h</div>
+      <div class="stat-label">Battery life</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">28g</div>
+      <div class="stat-label">Featherlight</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">4K</div>
+      <div class="stat-label">Vision overlay</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">Why AURA</p>
+    <h2 class="section-title">Built for the world you actually live in.</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Live Translation</h3>
+        <p>See any language translated in real time, overlaid directly in your field of vision. 47 languages supported at launch.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3>Focus Mode</h3>
+        <p>A single tap dims distractions and highlights what matters. Your attention, finally under your control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3>Memory Assist</h3>
+        <p>AURA quietly remembers faces, names, and places — and surfaces the right detail exactly when you need it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⬡</div>
+        <h3>Open all day</h3>
+        <p>12 hours of continuous use. Charge fully in 40 minutes. Designed to keep up with you, not hold you back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <blockquote>"We didn't want to make a gadget. We wanted to make something you'd forget you were wearing — until you couldn't imagine life without it."</blockquote>
+    <p class="quote-author">— The AURA Team</p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <p class="section-label">Pricing</p>
+    <h2 class="section-title">Simple, honest pricing.</h2>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <p class="pricing-tier">AURA One</p>
+        <p class="pricing-price">$299</p>
+        <p class="pricing-period">One-time purchase</p>
+        <ul class="pricing-features">
+          <li>Live Translation (10 languages)</li>
+          <li>Focus Mode</li>
+          <li>12h battery</li>
+          <li>1 year warranty</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="display:block;text-align:center;">Get AURA One</a>
+      </div>
+      <div class="pricing-card featured">
+        <p class="pricing-tier">AURA Pro</p>
+        <p class="pricing-price">$499</p>
+        <p class="pricing-period">One-time purchase</p>
+        <ul class="pricing-features">
+          <li>Live Translation (47 languages)</li>
+          <li>Focus Mode + Memory Assist</li>
+          <li>4K vision overlay</li>
+          <li>Lifetime warranty</li>
+        </ul>
+        <a href="#" class="btn-primary" style="display:block;text-align:center;">Get AURA Pro</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">AURA</span>
+    <span class="footer-copy">© 2026 AURA Technologies, Inc. This product is fictional — made to learn web design.</span>
+  </footer>
+
+  <script>
+    // Scroll animation — watches elements and adds "visible" class when they enter the screen
+    // This is called an Intersection Observer — a very useful JS tool!
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // Tell the observer which elements to watch
+    document.querySelectorAll('.stat, .feature-card, .pricing-card, blockquote').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
